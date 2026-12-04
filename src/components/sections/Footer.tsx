@@ -233,7 +233,17 @@ export function Footer() {
       <div className="border-t border-white/10 py-3 flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-2 text-xs text-white/50 relative z-10">
         <p>© {new Date().getFullYear()} LookMyHolidays. All rights reserved.</p>
         <span className="hidden sm:inline text-white/30">|</span>
-        <p>Designed and deployed by <span className="text-primary/80">Jatin Jangid</span></p>
+        <p>
+          Designed and deployed by{" "}
+          <a
+            href="https://jatinjangid.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary/80 hover:text-primary hover:underline transition-colors"
+          >
+            Jatin Jangid
+          </a>
+        </p>
       </div>
     </footer>
   );
