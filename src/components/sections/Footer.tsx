@@ -122,7 +122,7 @@ export function Footer() {
             </motion.a>
             <motion.a
               whileHover={{ y: -8 }}
-              href="https://youtube.com/@lookmyholidays7631?si=SuYkSXD-YWH-Xz0r"
+              href="https://www.youtube.com/@lookmyholidays"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FF0000] hover:text-white transition-colors duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(255,0,0,0.6)]"

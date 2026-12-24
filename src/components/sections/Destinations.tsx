@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { DestinationCard } from '../ui/DestinationCard';
 import { ArrowRight } from "lucide-react";
@@ -22,6 +23,8 @@ export function Destinations({
   setShowAllDestinations,
   selectBookingCustomDestination
 }: DestinationsProps) {
+  const [flippedName, setFlippedName] = useState<string | null>(null);
+
   return (
     <section id="destinations" className="py-24 bg-muted/30 relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 relative z-10">
@@ -82,6 +85,10 @@ export function Destinations({
                 key={d.id || d.name}
                 dest={d}
                 index={i}
+                isFlipped={flippedName === d.name}
+                onToggleFlip={() =>
+                  setFlippedName((prev) => (prev === d.name ? null : d.name))
+                }
                 onSelect={(name) => selectBookingCustomDestination(name)}
               />
             ))}

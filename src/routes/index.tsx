@@ -10,8 +10,12 @@ import { VisaServices } from "../components/sections/VisaServices";
 import { Footer } from "../components/sections/Footer";
 import { TrendingPackages } from "../components/sections/TrendingPackages";
 import { FAQ } from "../components/sections/FAQ";
+import { YouTubeFeed } from "../components/sections/YouTubeFeed";
+import { PinterestGallery } from "../components/sections/PinterestGallery";
 import {
   Mail,
+  Phone,
+  MapPin,
   Lock,
   Eye,
   EyeOff,
@@ -41,7 +45,7 @@ const jsonLd = {
   description:
     "Plan memorable trips with LookMyHolidays. Customized tour packages, visa assistance, and 24/7 travel support across India and worldwide.",
   telephone: "+91-95291-55562",
-  email: "resv@lookmyholidays.in",
+  email: "booking@lookmyholidays.in",
   address: {
     "@type": "PostalAddress",
     streetAddress: "FF-35, JTM Mall, Jagatpura",
@@ -147,7 +151,7 @@ export const destinations = [
   {
     name: "Almaty",
     country: "Kazakhstan",
-    img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
     price: "₹42,000",
   },
   {
@@ -159,8 +163,80 @@ export const destinations = [
   {
     name: "Bhutan",
     country: "Himalayas",
-    img: "https://images.unsplash.com/photo-1571679654681-ba01b9e1e117?w=800&q=80",
+    img: "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?w=800&q=80",
     price: "₹45,500",
+  },
+  {
+    name: "Goa",
+    country: "India",
+    img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800&q=80",
+    price: "₹14,999",
+  },
+  {
+    name: "Himachal Pradesh",
+    country: "India",
+    img: "https://images.unsplash.com/photo-1593181629936-11c609b8db9b?w=800&q=80",
+    price: "₹19,999",
+  },
+  {
+    name: "Ladakh",
+    country: "India",
+    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+    price: "₹39,500",
+  },
+  {
+    name: "Andaman",
+    country: "India",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80",
+    price: "₹36,999",
+  },
+  {
+    name: "Japan",
+    country: "East Asia",
+    img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80",
+    price: "₹1,45,000",
+  },
+  {
+    name: "Paris",
+    country: "Europe",
+    img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80",
+    price: "₹1,19,000",
+  },
+  {
+    name: "Sri Lanka",
+    country: "South Asia",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg/960px-Ella_Nine_Arch_Bridge_Sri_Lanka.jpg",
+    price: "₹34,500",
+  },
+  {
+    name: "Mauritius",
+    country: "Indian Ocean",
+    img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80",
+    price: "₹79,999",
+  },
+  {
+    name: "Greece",
+    country: "Europe",
+    img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80",
+    price: "₹1,28,000",
+  },
+  {
+    name: "Turkey",
+    country: "Europe & Asia",
+    img: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80",
+    price: "₹78,000",
+  },
+  {
+    name: "Egypt",
+    country: "Africa",
+    img: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=800&q=80",
+    price: "₹72,500",
+  },
+  {
+    name: "Australia",
+    country: "Oceania",
+    img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80",
+    price: "₹1,58,000",
   },
 ];
 
@@ -168,10 +244,10 @@ export const packages = [
   {
     title: "Dubai City + Desert",
     nights: "5N / 6D",
-    img: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80",
+    img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&q=80",
     price: "₹48,750",
     tag: "Family",
-    incl: ["Burj Khalifa", "Safari", "Cruise"],
+    incl: ["Burj Khalifa", "Desert Safari", "Dhow Cruise", "Hotels"],
   },
   {
     title: "Swiss Alps Adventure",
@@ -179,7 +255,7 @@ export const packages = [
     img: "https://images.unsplash.com/photo-1527668752968-14dc70a27c95?w=900&q=80",
     price: "₹1,34,500",
     tag: "Adventure",
-    incl: ["Jungfraujoch", "Glacier 3000"],
+    incl: ["Jungfraujoch", "Glacier 3000", "Swiss Pass", "Hotels"],
   },
   {
     title: "Thailand Beach Combo",
@@ -187,7 +263,7 @@ export const packages = [
     img: "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?w=900&q=80",
     price: "₹41,200",
     tag: "Beach",
-    incl: ["Phuket", "Krabi", "Ferries"],
+    incl: ["Phuket", "Krabi", "Island Ferries", "Hotels"],
   },
   {
     title: "Vietnam Explorer Tour",
@@ -200,7 +276,7 @@ export const packages = [
   {
     title: "Almaty Scenic Getaway",
     nights: "4N / 5D",
-    img: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=900&q=80",
+    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80",
     price: "₹42,000",
     tag: "Scenic",
     incl: ["Charyn Canyon", "Medeu", "Flights", "Meals"],
@@ -216,7 +292,7 @@ export const packages = [
   {
     title: "Bhutan Peaceful Valley Tour",
     nights: "5N / 6D",
-    img: "https://images.unsplash.com/photo-1571679654681-ba01b9e1e117?w=900&q=80",
+    img: "https://images.unsplash.com/photo-1578556881786-851d4b79cb73?w=900&q=80",
     price: "₹45,500",
     tag: "Scenic",
     incl: ["Thimphu", "Paro", "Monasteries", "Guide"],
@@ -227,7 +303,7 @@ export const packages = [
     img: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=900&q=80",
     price: "₹64,999",
     tag: "Honeymoon",
-    incl: ["Hotel", "Flights", "Villa", "Spa"],
+    incl: ["Pool Villa", "Flights", "Couple Spa", "Breakfast"],
   },
   {
     title: "Royal Rajasthan Heritage",
@@ -235,7 +311,7 @@ export const packages = [
     img: "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=900&q=80",
     price: "₹32,500",
     tag: "Cultural",
-    incl: ["Palace Stay", "Guide", "Meals"],
+    incl: ["Jaipur & Udaipur", "Palace Stay", "Guide", "Meals"],
   },
   {
     title: "Maldives Water Villa",
@@ -243,7 +319,135 @@ export const packages = [
     img: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=900&q=80",
     price: "₹89,000",
     tag: "Luxury",
-    incl: ["Overwater Villa", "All Meals", "Transfers"],
+    incl: ["Overwater Villa", "All Meals", "Speedboat Transfers"],
+  },
+  {
+    title: "Kashmir Paradise Tour",
+    nights: "5N / 6D",
+    img: "https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=900&q=80",
+    price: "₹28,500",
+    tag: "Family",
+    incl: ["Srinagar Houseboat", "Gulmarg", "Pahalgam", "Meals"],
+  },
+  {
+    title: "Kerala Backwaters Escape",
+    nights: "5N / 6D",
+    img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=900&q=80",
+    price: "₹24,999",
+    tag: "Honeymoon",
+    incl: ["Munnar", "Alleppey Houseboat", "Transfers", "Breakfast"],
+  },
+  {
+    title: "Singapore City & Sentosa",
+    nights: "4N / 5D",
+    img: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=900&q=80",
+    price: "₹56,500",
+    tag: "Family",
+    incl: ["Universal Studios", "Gardens by the Bay", "Visa", "Hotels"],
+  },
+  {
+    title: "Goa Beach Holiday",
+    nights: "3N / 4D",
+    img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=900&q=80",
+    price: "₹14,999",
+    tag: "Beach",
+    incl: ["North & South Goa", "Beach Resort", "Airport Transfers"],
+  },
+  {
+    title: "Japan Cultural & Cherry Blossom",
+    nights: "7N / 8D",
+    img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=80",
+    price: "₹1,45,000",
+    tag: "Cultural",
+    incl: ["Tokyo", "Kyoto", "Mt. Fuji", "Bullet Train Pass"],
+  },
+  {
+    title: "Char Dham Sacred Yatra",
+    nights: "9N / 10D",
+    img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=900&q=80",
+    price: "₹34,999",
+    tag: "Spiritual",
+    incl: ["Kedarnath", "Badrinath", "Transfers", "Hotels & Meals"],
+  },
+  {
+    title: "Himachal & Manali Escape",
+    nights: "5N / 6D",
+    img: "https://images.unsplash.com/photo-1593181629936-11c609b8db9b?w=900&q=80",
+    price: "₹19,999",
+    tag: "Family",
+    incl: ["Shimla", "Manali", "Solang Valley", "Meals"],
+  },
+  {
+    title: "Andaman Island Retreat",
+    nights: "5N / 6D",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80",
+    price: "₹36,999",
+    tag: "Beach",
+    incl: ["Havelock", "Radhanagar Beach", "Snorkeling", "Hotels"],
+  },
+  {
+    title: "Ladakh Scenic & Adventure",
+    nights: "6N / 7D",
+    img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80",
+    price: "₹39,500",
+    tag: "Adventure",
+    incl: ["Leh", "Pangong Lake", "Nubra Valley", "Transfers"],
+  },
+  {
+    title: "Europe Grand Highlights",
+    nights: "9N / 10D",
+    img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&q=80",
+    price: "₹1,89,000",
+    tag: "Luxury",
+    incl: ["Paris", "Switzerland", "Italy", "Flights & Visa"],
+  },
+  {
+    title: "Sri Lanka Cultural & Beach",
+    nights: "5N / 6D",
+    img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg/960px-Ella_Nine_Arch_Bridge_Sri_Lanka.jpg",
+    price: "₹34,500",
+    tag: "Cultural",
+    incl: ["Kandy", "Bentota", "Ella", "Hotels & Transfers"],
+  },
+  {
+    title: "Mauritius Island Honeymoon",
+    nights: "6N / 7D",
+    img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900&q=80",
+    price: "₹79,999",
+    tag: "Honeymoon",
+    incl: ["Beach Resort", "Catamaran Cruise", "Breakfast & Dinner"],
+  },
+  {
+    title: "Santorini & Athens Escape",
+    nights: "6N / 7D",
+    img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=900&q=80",
+    price: "₹1,28,000",
+    tag: "Honeymoon",
+    incl: ["Santorini", "Athens", "Caldera Views", "Breakfast"],
+  },
+  {
+    title: "Istanbul & Cappadocia Tour",
+    nights: "6N / 7D",
+    img: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=900&q=80",
+    price: "₹78,000",
+    tag: "Cultural",
+    incl: ["Istanbul", "Hot Air Balloon", "Bosphorus Cruise", "Hotels"],
+  },
+  {
+    title: "Cairo & Nile Cruise",
+    nights: "6N / 7D",
+    img: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=900&q=80",
+    price: "₹72,500",
+    tag: "Cultural",
+    incl: ["Pyramids of Giza", "Luxor", "Nile Cruise", "Guide"],
+  },
+  {
+    title: "Sydney & Gold Coast Adventure",
+    nights: "7N / 8D",
+    img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=900&q=80",
+    price: "₹1,58,000",
+    tag: "Family",
+    incl: ["Sydney Opera House", "Gold Coast", "Theme Parks", "Hotels"],
   },
 ];
 
@@ -396,7 +600,10 @@ function Index() {
   const [showSavedTrips, setShowSavedTrips] = useState(false);
   const [savedTripNames, setSavedTripNames] = useState<string[]>([]);
   const [authTab, setAuthTab] = useState<"signin" | "signup">("signin");
+  const [authName, setAuthName] = useState("");
   const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [showAuthPassword, setShowAuthPassword] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [showEnquiries, setShowEnquiries] = useState(false);
   const [userEnquiries, setUserEnquiries] = useState<any[]>([]);
@@ -587,6 +794,10 @@ function Index() {
       if (session?.user) {
         fetchUserEnquiries(session.user.email || "");
         setShowAuthModal(false);
+        setAuthName("");
+        setAuthPassword("");
+        setAuthError("");
+        setAuthSuccess("");
       } else {
         setUserEnquiries([]);
       }
@@ -604,12 +815,12 @@ function Index() {
     setEnquiriesLoading(true);
     try {
       const { data, error } = await supabase
-        .from("contact_enquiries")
+        .from("booking")
         .select("*")
         .eq("email", email)
         .order("created_at", { ascending: false });
       if (error) {
-        console.error("Error fetching enquiries:", error);
+        console.error("Error fetching bookings:", error);
       } else {
         setUserEnquiries(data || []);
       }
@@ -666,42 +877,85 @@ function Index() {
     )
     : dbPackages;
 
-  // Handle Auth Form Submission (Passwordless Email Link)
+  // Handle Auth Form Submission (Email + Password Sign In / Sign Up)
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!authEmail) return;
+    const trimmedEmail = authEmail.trim();
+    if (!trimmedEmail || !authPassword) {
+      setAuthError("Please enter both your email and password.");
+      return;
+    }
+    if (authTab === "signup" && authPassword.length < 6) {
+      setAuthError("Password must be at least 6 characters.");
+      return;
+    }
+
     setAuthError("");
     setAuthSuccess("");
     setAuthLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: authEmail,
-        options: {
-          emailRedirectTo: window.location.origin,
-        },
-      });
-      if (error) {
-        console.error("Email auth error:", error);
-        const details = [
-          error.status ? `status ${error.status}` : "",
-          (error as any).code ? `code: ${(error as any).code}` : "",
-        ]
-          .filter(Boolean)
-          .join(", ");
-        const msg =
-          error.message && error.message !== "{}"
-            ? error.message
-            : `Could not send login email${details ? ` (${details})` : ""}. Check Supabase Email/SMTP settings & Redirect URLs, or sign in with Google.`;
-        setAuthError(msg);
-      } else {
-        if (rememberMe) {
-          localStorage.setItem("lmh_remember_email", authEmail);
-        } else {
-          localStorage.removeItem("lmh_remember_email");
+      if (authTab === "signin") {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: trimmedEmail,
+          password: authPassword,
+        });
+        if (error) {
+          console.error("Sign in error:", error);
+          const msg = /invalid login credentials/i.test(error.message || "")
+            ? 'Invalid email or password. If you signed up with Google, click "Continue with Google" below, or switch to "Create Account".'
+            : error.message || "Could not sign in. Please try again.";
+          setAuthError(msg);
+        } else if (data?.session?.user) {
+          if (rememberMe) {
+            localStorage.setItem("lmh_remember_email", trimmedEmail);
+          } else {
+            localStorage.removeItem("lmh_remember_email");
+          }
+          localStorage.removeItem("lmh_remember");
+          setUser(data.session.user);
+          setShowAuthModal(false);
+          setAuthPassword("");
+          setAuthError("");
+          setAuthSuccess("");
+          showToast("Signed in successfully!");
         }
-        localStorage.removeItem("lmh_remember");
-        setAuthSuccess("Login link sent! Please check your email inbox.");
-        showToast("Login link sent! Check your email.");
+      } else {
+        const trimmedName = authName.trim();
+        if (!trimmedName) {
+          setAuthError("Please enter your full name.");
+          setAuthLoading(false);
+          return;
+        }
+        const { data, error } = await supabase.auth.signUp({
+          email: trimmedEmail,
+          password: authPassword,
+          options: {
+            data: {
+              full_name: trimmedName,
+            },
+          },
+        });
+        if (error) {
+          console.error("Sign up error:", error);
+          setAuthError(error.message || "Could not create account. Please try again.");
+        } else if (data?.session?.user) {
+          if (rememberMe) {
+            localStorage.setItem("lmh_remember_email", trimmedEmail);
+          } else {
+            localStorage.removeItem("lmh_remember_email");
+          }
+          localStorage.removeItem("lmh_remember");
+          setUser(data.session.user);
+          setShowAuthModal(false);
+          setAuthName("");
+          setAuthPassword("");
+          setAuthError("");
+          setAuthSuccess("");
+          showToast(`Welcome, ${trimmedName}! Account created.`);
+        } else {
+          setAuthSuccess("Account created! You can now sign in with your email and password.");
+          setAuthTab("signin");
+        }
       }
     } catch {
       setAuthError("Authentication failed. Please try again.");
@@ -711,6 +965,8 @@ function Index() {
   };
 
   const handleGoogleSignIn = async () => {
+    setAuthError("");
+    setAuthSuccess("");
     setGoogleLoading(true);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
@@ -720,10 +976,12 @@ function Index() {
         },
       });
       if (error) {
+        setAuthError(error.message);
         showToast(error.message);
         setGoogleLoading(false);
       }
     } catch (err: any) {
+      setAuthError("Google connection failed. Please try again.");
       showToast("Google connection failed.");
       console.error(err);
       setGoogleLoading(false);
@@ -1067,25 +1325,8 @@ function Index() {
       {/* Stats */}
       <Statistics />
 
-      {/* Gallery */}
-      <section id="gallery" className="py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="text-center mb-14 reveal">
-            <p className="text-primary font-bold tracking-[0.2em] text-sm mb-3">MOMENTS</p>
-            <h2 className="text-4xl md:text-5xl font-extrabold">Postcards from our travellers</h2>
-          </div>
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-4 [&>*]:mb-4">
-            {gallery.map((src, i) => (
-              <img
-                key={i}
-                src={src}
-                alt={`Travel moment ${i + 1}`}
-                className="reveal w-full rounded-2xl hover:opacity-90 transition-opacity break-inside-avoid"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Gallery (Pinterest-style Masonry) */}
+      <PinterestGallery images={gallery} />
 
       {/* Testimonials */}
       <Testimonials />
@@ -1093,60 +1334,8 @@ function Index() {
       {/* Visa Services */}
       <VisaServices selectBookingVisa={selectBookingVisa} data={visaServices} />
 
-      {/* Blog */}
-      <section id="blog" className="py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-14 reveal">
-            <div>
-              <p className="text-primary font-bold tracking-[0.2em] text-sm mb-3">TRAVEL BLOG</p>
-              <h2 className="text-4xl md:text-5xl font-extrabold">
-                Inspiration for your next adventure
-              </h2>
-            </div>
-
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogs.map((b) => (
-              <article
-                key={b.title}
-                className="reveal bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-[var(--shadow-elegant)] transition-all border flex flex-col h-full"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-                  <img
-                    src={b.img}
-                    alt={b.title}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6 flex flex-col justify-between flex-1">
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold mb-3">
-                      <span>{b.date}</span>
-                      <span>{b.readTime}</span>
-                    </div>
-                    <h3 className="text-lg font-bold mb-2 hover:text-primary transition-colors cursor-pointer">
-                      {b.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-4">
-                      {b.excerpt}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3 pt-4 border-t mt-auto">
-                    <div className="w-8 h-8 rounded-full bg-primary/10 text-primary font-bold grid place-items-center text-xs">
-                      {b.author[0]}
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold">{b.author}</p>
-                      <p className="text-[10px] text-muted-foreground">Travel Expert</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Blog / Live YouTube Videos */}
+      <YouTubeFeed />
 
       {/* Contact Section */}
       <section id="contact" className="py-24">
@@ -1162,17 +1351,41 @@ function Index() {
             </p>
             <div className="space-y-5">
               {[
-                ["☎", "Call us", "+91 95291 55562"],
-                ["✉", "Email us", "resv@lookmyholidays.in"],
-                ["⌖", "Visit us", "FF-35, JTM Mall, Jagatpura, Jaipur, India"],
-              ].map(([icon, label, val]) => (
-                <div key={label} className="flex gap-4 items-start">
-                  <div className="w-12 h-12 rounded-full bg-accent text-primary grid place-items-center text-xl shrink-0">
-                    {icon}
+                {
+                  icon: Phone,
+                  label: "Call us",
+                  val: "+91 95291 55562",
+                  href: "tel:+919529155562",
+                },
+                {
+                  icon: Mail,
+                  label: "Email us",
+                  val: "booking@lookmyholidays.in",
+                  href: "mailto:booking@lookmyholidays.in",
+                },
+                {
+                  icon: MapPin,
+                  label: "Visit us",
+                  val: "FF-35, JTM Mall, Jagatpura, Jaipur, India",
+                  href: undefined,
+                },
+              ].map(({ icon: Icon, label, val, href }) => (
+                <div key={label} className="group flex gap-4 items-center">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/15 text-primary grid place-items-center shrink-0 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:shadow-md">
+                    <Icon className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">{label}</p>
-                    <p className="font-semibold">{val}</p>
+                    <p className="text-xs font-medium text-muted-foreground">{label}</p>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="font-semibold text-foreground hover:text-primary transition-colors"
+                      >
+                        {val}
+                      </a>
+                    ) : (
+                      <p className="font-semibold text-foreground">{val}</p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -1309,7 +1522,10 @@ function Index() {
               <button
                 onClick={() => {
                   setShowAuthModal(false);
+                  setAuthName("");
                   setAuthEmail("");
+                  setAuthPassword("");
+                  setShowAuthPassword(false);
                   setAuthError("");
                   setAuthSuccess("");
                 }}
@@ -1318,14 +1534,77 @@ function Index() {
                 ✕
               </button>
               <div className="text-4xl mb-2 animate-float">✈️</div>
-              <h2 className="text-xl font-extrabold">Welcome to LookMyHolidays</h2>
+              <h2 className="text-xl font-extrabold">
+                {authTab === "signin" ? "Welcome Back" : "Create Your Account"}
+              </h2>
               <p className="text-white/80 text-xs mt-1">
-                Enter your email or continue with Google
+                {authTab === "signin"
+                  ? "Sign in with your email and password"
+                  : "Join LookMyHolidays to save trips & track bookings"}
               </p>
             </div>
 
             <div className="p-6 md:p-8">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-muted/60 rounded-full mb-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthTab("signin");
+                    setAuthError("");
+                    setAuthSuccess("");
+                  }}
+                  className={`py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                    authTab === "signin"
+                      ? "bg-white text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthTab("signup");
+                    setAuthError("");
+                    setAuthSuccess("");
+                  }}
+                  className={`py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                    authTab === "signup"
+                      ? "bg-white text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Create Account
+                </button>
+              </div>
+
               <form onSubmit={handleAuthSubmit} className="space-y-4" autoComplete="on">
+                {authTab === "signup" && (
+                  <div>
+                    <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground">
+                        <User className="w-4 h-4" />
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        autoComplete="name"
+                        value={authName}
+                        onChange={(e) => {
+                          setAuthName(e.target.value);
+                          setAuthError("");
+                          setAuthSuccess("");
+                        }}
+                        placeholder="Your full name"
+                        className="w-full bg-muted/50 rounded-xl pl-11 pr-4 py-3 outline-none focus:ring-2 focus:ring-primary text-sm transition-all border border-transparent focus:border-primary/30"
+                      />
+                    </div>
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
                     Email Address
@@ -1350,6 +1629,39 @@ function Index() {
                   </div>
                 </div>
 
+                <div>
+                  <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground">
+                      <Lock className="w-4 h-4" />
+                    </span>
+                    <input
+                      type={showAuthPassword ? "text" : "password"}
+                      required
+                      minLength={authTab === "signup" ? 6 : undefined}
+                      autoComplete={authTab === "signin" ? "current-password" : "new-password"}
+                      value={authPassword}
+                      onChange={(e) => {
+                        setAuthPassword(e.target.value);
+                        setAuthError("");
+                        setAuthSuccess("");
+                      }}
+                      placeholder={authTab === "signup" ? "At least 6 characters" : "Enter your password"}
+                      className="w-full bg-muted/50 rounded-xl pl-11 pr-11 py-3 outline-none focus:ring-2 focus:ring-primary text-sm transition-all border border-transparent focus:border-primary/30"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowAuthPassword((v) => !v)}
+                      aria-label={showAuthPassword ? "Hide password" : "Show password"}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
+                    >
+                      {showAuthPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
                 {authError && (
                   <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-xs px-3 py-2.5 rounded-xl">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -1371,10 +1683,12 @@ function Index() {
                   {authLoading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending link...</span>
+                      <span>{authTab === "signin" ? "Signing in..." : "Creating account..."}</span>
                     </>
+                  ) : authTab === "signin" ? (
+                    "Sign In"
                   ) : (
-                    "Continue with Email"
+                    "Create Account"
                   )}
                 </button>
 
@@ -1390,7 +1704,7 @@ function Index() {
                   type="button"
                   disabled={authLoading || googleLoading}
                   onClick={handleGoogleSignIn}
-                  className="w-full h-[64px] flex items-center justify-center gap-3 bg-white border border-border/50 hover:bg-gray-50 text-gray-800 font-semibold rounded-full transition-all shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer disabled:opacity-70"
+                  className="w-full h-[56px] flex items-center justify-center gap-3 bg-white border border-border/50 hover:bg-gray-50 text-gray-800 font-semibold rounded-full transition-all shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer disabled:opacity-70"
                 >
                   {googleLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin text-primary" />
@@ -1597,16 +1911,15 @@ function Index() {
                 showToast("Submitting your booking request...");
 
                 try {
-                  const { error } = await supabase.from("contact_enquiries").insert([
-                    {
-                      name,
-                      phone: (fd.get("phone") as string) || "",
-                      email,
-                      destination: destinationVal || "Custom Trip Inquiry",
-                      travel_date: fd.get("date") ? (fd.get("date") as string) : null,
-                      message: formattedMessage,
-                    },
-                  ]);
+                  const payload = {
+                    name,
+                    phone: (fd.get("phone") as string) || "",
+                    email,
+                    destination: destinationVal || "Custom Trip Inquiry",
+                    travel_date: fd.get("date") ? (fd.get("date") as string) : null,
+                    message: formattedMessage,
+                  };
+                  const { error } = await supabase.from("booking").insert([payload]);
 
                   if (error) {
                     console.error("Supabase booking modal error:", error);
